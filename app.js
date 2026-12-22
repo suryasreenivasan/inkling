@@ -68,6 +68,7 @@ function think() {
 
 /* Which lines mattered: rub out one short piece at a time and guess again. */
 function findMarks() {
+  if (queued) think(); // on a slow device the frame may not have run yet
   if (!result) return;
   const n = Ink.normalise(strokes), parts = Ink.pieces(n.strokes, 45).slice(0, 90);
   const best = leader(), logit = p => Math.log((p + 1e-6) / (1 - p + 1e-6)), full = logit(result.probs[best]);
