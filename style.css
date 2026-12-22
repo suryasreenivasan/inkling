@@ -5,7 +5,7 @@
 }
 :root[data-theme="dark"] {
   --desk: #171a2b; --paper: #21253a; --ink: #e8ebff; --text: #e6e8f4; --soft: #a5abc4;
-  --rule: #3c4260; --mark: #8a6d00; --against: #ff8a75; --want: #86a8ff; --avoid: #ff9d5c;
+  --rule: #3c4260; --mark: #a07e00; --against: #ff8a75; --want: #86a8ff; --avoid: #ff9d5c;
   --btn: #2a2f49; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -54,7 +54,7 @@ canvas { image-rendering: pixelated; }
 #look { min-height: 4.5em; }
 .want { color: var(--want); } .avoid { color: var(--avoid); }
 .maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin: 8px 0 32px; }
-.maps.tiny { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+.maps.tiny { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
 .maps button { display: flex; align-items: end; gap: 5px; padding: 5px; min-height: 0; border-radius: 4px; }
 .maps button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: color-mix(in srgb, var(--mark) 55%, var(--btn)); }
 .maps .kernel { width: 28%; } .maps .map { flex: 1; min-width: 0; width: 60%; }
@@ -86,6 +86,7 @@ a { color: var(--want); }
   .play { margin-top: 14px; }
   #guess { font-size: 29px; min-height: 0; } #why { min-height: 0; }
   .look { position: static; }
+  .maps.tiny { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tools button { padding-inline: 13px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

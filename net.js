@@ -94,7 +94,7 @@ const Net = (() => {
     return { loss: loss / total, g };
   }
 
-  function teach(data, count, steps = 250, pull = 0.001) {
+  function teach(data, count, steps = 150, pull = 0.05) {
     const rows = Array.from({ length: count }, () => ({ w: new Float64Array(64), b: 0 }));
     const m = rows.map(() => new Float64Array(65)), v = rows.map(() => new Float64Array(65));
     for (let t = 1; t <= steps; t++) {
@@ -123,7 +123,7 @@ const Net = (() => {
   }
 
   // sets: one list of drawings per new category.
-  function lesson(net, model, sets, weight = 2) {
+  function lesson(net, model, sets, weight = 6) {
     const base = model.labels.length, data = [];
     const bytes = Uint8Array.from(atob(model.bank), c => c.charCodeAt(0));
     const old = f => Array.from(dense(f, net.weights.W3, net.weights.b3));

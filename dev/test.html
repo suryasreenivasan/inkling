@@ -41,16 +41,19 @@ check(worst < 1e-5, `teaching gradient, worst error ${worst.toExponential(1)} of
 const guess = d => { const p = net.run(Ink.raster(d)).probs; return p.indexOf(Math.max(...p)); };
 const before = FIX.old.map(o => guess(o.strokes));
 const was = before.filter((v, i) => v === FIX.old[i].y).length;
+// Teaching settings were chosen using these three, so only the others count.
+const TUNED = ['moon', 'hurricane', 'scissors'];
 let hits = 0, tests = 0, kept = 0;
 for (const n of names) {
   net.extra.length = 0;
   net.extra.push(...Net.teach(Net.lesson(net, MODEL, [FIX.teach[n].slice(0, 5)]), 1));
   const h = FIX.teach[n].slice(5).filter(d => guess(d) === MODEL.labels.length).length;
   const k = FIX.old.filter(o => guess(o.strokes) === o.y).length;
-  hits += h; tests += 30; kept += k;
-  lines.push(`     taught ${n}: ${h} of 30 new ones recognised; old categories ${was} -> ${k} of ${FIX.old.length}`);
+  if (!TUNED.includes(n)) { hits += h; tests += 30; kept += k; }
+  lines.push(`     taught ${n}: ${h} of 30 new ones recognised${TUNED.includes(n) ? ' (used for tuning)' : ''}; old categories ${was} -> ${k} of ${FIX.old.length}`);
 }
-check(hits / tests > .5 && kept / names.length / was > .93, `teaching from 5 drawings: ${(100 * hits / tests).toFixed(0)}% recognised, old accuracy ${(100 * was / FIX.old.length).toFixed(1)}% -> ${(100 * kept / names.length / FIX.old.length).toFixed(1)}%`);
+const fresh = tests / 30;
+check(hits / tests > .5 && kept / fresh / was > .93, `teaching from 5 drawings: ${(100 * hits / tests).toFixed(0)}% recognised, old accuracy ${(100 * was / FIX.old.length).toFixed(1)}% -> ${(100 * kept / fresh / FIX.old.length).toFixed(1)}%`);
 lines.push(`took ${((performance.now() - t0) / 1000).toFixed(1)} s`);
 document.getElementById("out").textContent = lines.join("\n");
 </script>
