@@ -2,11 +2,17 @@
 
 Draw a doodle and a small neural network guesses what it is while you draw. It then highlights the lines that convinced it.
 
-![Someone's cat, bicycle and umbrella being drawn while the guesses change](docs/inkling.gif)
+[![Inkling trailer: a doodle looks like an apple until it grows ears, then the lines that made it a cat light up](docs/trailer-preview.webp)](https://suryasreenivasan.github.io/#trailer-inkling)
 
-The network is written from scratch: numpy for training, plain JavaScript in the page, no machine learning libraries. To run it, open `index.html`. There is nothing to install.
+[▶ Watch the trailer with sound](https://suryasreenivasan.github.io/#trailer-inkling)
+
+**[Try it in your browser](https://suryasreenivasan.github.io/inkling/)**
+
+The network is written from scratch: numpy for training, plain JavaScript in the page, no machine learning libraries. To run your own copy, open `index.html`. There is nothing to install.
 
 It knows apple, bicycle, cat, eyeglasses, fish, flower, house, ice cream, smiley face, star, tree and umbrella. You can teach it up to three more.
+
+![Someone's cat, bicycle and umbrella being drawn while the guesses change](docs/inkling.gif)
 
 ## How well it works
 
