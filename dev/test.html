@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Inkling checks</title>
+<pre id="out">Running…</pre>
+<script src="../model.js"></script><script src="../ink.js"></script><script src="../net.js"></script><script src="fixtures.js"></script>
+<script>
+const lines = [], net = Net.create(MODEL), t0 = performance.now();
+const check = (ok, text) => lines.push((ok ? "PASS " : "FAIL ") + text);
+
+// 1. Same pictures and same scores as numpy
+let pixel = 0, gap = 0;
+for (const f of FIX.same) {
+  const im = Ink.raster(f.strokes);
+  im.forEach((v, i) => pixel = Math.max(pixel, Math.abs(v * 16 - f.image[i])));
+  net.run(im).scores.forEach((v, i) => gap = Math.max(gap, Math.abs(v - f.scores[i])));
+}
+check(pixel === 0, `pictures match numpy exactly (${FIX.same.length} drawings)`);
+check(gap < 1e-3, `scores match numpy, largest gap ${gap.toExponential(1)}`);
+
+// 2. Preparing a drawing at any size and position gives the same picture
+let moved = 0;
+for (const f of FIX.same) {
+  const s = f.strokes.map(([x, y]) => [x.map(v => v * 1.7 + 90), y.map(v => v * 1.7 + 33)]);
+  const b = Ink.raster(Ink.normalise(s).strokes);
+  moved = Math.max(moved, b.reduce((t, v, i) => t + Math.abs(v * 16 - f.image[i]) / 16, 0) / 784);
+}
+check(moved < .02, `moved and resized drawings give the same picture, average pixel gap ${moved.toFixed(4)}`);
+
+// 3. Teaching gradient against direct measurement
+const names = Object.keys(FIX.teach), data = Net.lesson(net, MODEL, [FIX.teach[names[0]].slice(0, 5)]).filter((_, i) => i % 9 === 0 || i > 389);
+const row = { w: Float64Array.from({ length: 64 }, (_, i) => Math.sin(i) * .05), b: .1 };
+const { g } = Net.headGradient([row], data, .001), loss = () => Net.headGradient([row], data, .001).loss;
+let worst = 0, most = Math.max(...g[0].w.map(Math.abs));
+for (let j = 0; j < 64; j++) {
+  const old = row.w[j], e = 1e-5;
+  row.w[j] = old + e; const up = loss(); row.w[j] = old - e; const down = loss(); row.w[j] = old;
+  worst = Math.max(worst, Math.abs((up - down) / (2 * e) - g[0].w[j]) / most);
+}
+check(worst < 1e-5, `teaching gradient, worst error ${worst.toExponential(1)} of the largest`);
+
+// 4. Teach each unseen thing from 5 drawings, test on 30 others and on old categories
+const guess = d => { const p = net.run(Ink.raster(d)).probs; return p.indexOf(Math.max(...p)); };
+const before = FIX.old.map(o => guess(o.strokes));
+const was = before.filter((v, i) => v === FIX.old[i].y).length;
+let hits = 0, tests = 0, kept = 0;
+for (const n of names) {
+  net.extra.length = 0;
+  net.extra.push(...Net.teach(Net.lesson(net, MODEL, [FIX.teach[n].slice(0, 5)]), 1));
+  const h = FIX.teach[n].slice(5).filter(d => guess(d) === MODEL.labels.length).length;
+  const k = FIX.old.filter(o => guess(o.strokes) === o.y).length;
+  hits += h; tests += 30; kept += k;
+  lines.push(`     taught ${n}: ${h} of 30 new ones recognised; old categories ${was} -> ${k} of ${FIX.old.length}`);
+}
+check(hits / tests > .5 && kept / names.length / was > .93, `teaching from 5 drawings: ${(100 * hits / tests).toFixed(0)}% recognised, old accuracy ${(100 * was / FIX.old.length).toFixed(1)}% -> ${(100 * kept / names.length / FIX.old.length).toFixed(1)}%`);
+lines.push(`took ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+document.getElementById("out").textContent = lines.join("\n");
+</script>

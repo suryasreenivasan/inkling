@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkling: draw something and see how a neural network guesses</title>
+<meta name="description" content="Draw a doodle. A small neural network, written from scratch, guesses what it is and shows you why.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 21h26' stroke='%23ffd84a' stroke-width='11'/><path d='M5 20c5-16 9-13 8-3s5 7 14-6' fill='none' stroke='%23303a8c' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Inkling</h1>
+  <p>Draw something. A small neural network guesses what it is and marks the lines that convinced it.</p>
+  <button id="theme" class="quiet" type="button">Dark</button>
+</header>
+
+<main>
+  <section class="play" aria-label="Draw and guess">
+    <div class="desk">
+      <canvas id="pad" width="720" height="720" tabindex="0" role="img" aria-describedby="padhelp"
+        aria-label="Drawing pad"></canvas>
+      <p id="empty" aria-hidden="true">Draw here</p>
+      <div class="tools">
+        <button id="undo" type="button">Undo</button>
+        <button id="clear" type="button">Clear</button>
+        <button id="example" type="button">Show me someone’s doodle</button>
+      </div>
+      <p id="padhelp" class="small">With a keyboard: focus the pad, move with the arrow keys (Shift for small steps), and press Space to put the pen down or lift it.</p>
+    </div>
+    <div class="answer">
+      <p id="guess" role="status">Waiting for a drawing.</p>
+      <p id="why" class="small"></p>
+      <ol id="bars"></ol>
+      <p class="key small"><span class="swatch for"></span> helped this guess <span class="swatch against"></span> worked against it</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="inside">
+    <h2 id="inside">Inside the network</h2>
+    <p class="lead">Every picture below comes from your drawing, updated as you draw. Pick any filter to see where it reacted.</p>
+    <div class="inside">
+      <div class="look">
+        <h3>What it receives</h3>
+        <canvas id="seen" width="280" height="280" role="img" aria-label="Your drawing shrunk to 28 by 28 pixels"></canvas>
+        <p id="look" class="small"></p>
+      </div>
+      <div class="layers">
+        <h3>First layer: 12 filters looking for edges</h3>
+        <p class="small">The small square is the filter. <b class="want">Blue</b> cells want ink and <b class="avoid">orange</b> cells want blank paper. The large square is where it found a match.</p>
+        <div id="layer1" class="maps"></div>
+        <h3>Second layer: 24 filters looking for combinations</h3>
+        <p class="small">These read the first layer’s results, not your drawing, so they react to corners, curves and crossings.</p>
+        <div id="layer2" class="maps tiny"></div>
+        <h3>The summary: 64 numbers</h3>
+        <p class="small">Everything above is boiled down to these. The scores are calculated from them alone.</p>
+        <canvas id="summary" width="640" height="40" role="img" aria-label="The 64 summary numbers as a strip of cells"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="teachh" class="teach">
+    <div>
+      <h2 id="teachh">Teach it something new</h2>
+      <p class="lead">Name something it doesn’t know, then draw it about five times on the pad. It learns in your browser, and your drawings never leave this device.</p>
+    </div>
+    <form id="teach">
+      <label for="name">What are you drawing?</label>
+      <input id="name" maxlength="18" autocomplete="off" placeholder="rocket">
+      <div class="tools">
+        <button id="add" type="button">Add the drawing on the pad</button>
+        <button id="learn" type="submit" class="main" disabled>Teach it</button>
+      </div>
+      <div id="shots" class="shots"></div>
+      <p id="lesson" role="status" class="small">Add at least 3 drawings.</p>
+      <ul id="taught"></ul>
+    </form>
+  </section>
+
+  <section aria-labelledby="results">
+    <h2 id="results">How often it is right</h2>
+    <p id="stats" class="lead"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of guesses for held-out drawings"><table id="confusion"></table></div>
+  </section>
+</main>
+
+<footer>
+  <p>Trained on drawings from Google’s <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The network, its training and this page use no machine learning libraries.</p>
+</footer>
+<script src="model.js"></script>
+<script src="examples.js"></script>
+<script src="ink.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
