@@ -35,7 +35,7 @@ def predict(net, rows):
 
 
 if __name__ == "__main__":
-    epochs = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+    epochs = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     x, y, xt, yt = split()
     net = Net(len(CLASSES) + 1)
     opt, rng, B = Adam(net), np.random.default_rng(0), 128

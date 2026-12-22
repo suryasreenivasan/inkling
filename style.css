@@ -84,9 +84,13 @@ a { color: var(--want); }
   section { margin: 44px 0; }
   .play, .inside, .teach { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .play { margin-top: 14px; }
-  #guess { font-size: 29px; min-height: 0; } #why { min-height: 0; }
+  /* Keep the live guess in view above the pad while a finger is drawing. */
+  .answer { display: contents; }
+  .play { gap: 8px; }
+  #guess { order: -1; font-size: 26px; min-height: 0; margin: 0; } #why { min-height: 3em; margin: 0; }
   .look { position: static; }
   .maps.tiny { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tools button { padding-inline: 13px; font-size: 15px; }
 }
+@media (pointer: coarse) { #padhelp { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
