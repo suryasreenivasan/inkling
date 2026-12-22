@@ -20,8 +20,8 @@ check(gap < 1e-3, `scores match numpy, largest gap ${gap.toExponential(1)}`);
 let moved = 0;
 for (const f of FIX.same) {
   const s = f.strokes.map(([x, y]) => [x.map(v => v * 1.7 + 90), y.map(v => v * 1.7 + 33)]);
-  const b = Ink.raster(Ink.normalise(s).strokes);
-  moved = Math.max(moved, b.reduce((t, v, i) => t + Math.abs(v * 16 - f.image[i]) / 16, 0) / 784);
+  const a = Ink.raster(Ink.normalise(f.strokes).strokes), b = Ink.raster(Ink.normalise(s).strokes);
+  moved = Math.max(moved, b.reduce((t, v, i) => t + Math.abs(v - a[i]), 0) / 784);
 }
 check(moved < .02, `moved and resized drawings give the same picture, average pixel gap ${moved.toFixed(4)}`);
 

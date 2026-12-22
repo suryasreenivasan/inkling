@@ -70,7 +70,7 @@ function think() {
 function findMarks() {
   if (!result) return;
   const n = Ink.normalise(strokes), parts = Ink.pieces(n.strokes, 45).slice(0, 90);
-  const best = top(), logit = p => Math.log((p + 1e-6) / (1 - p + 1e-6)), full = logit(result.probs[best]);
+  const best = leader(), logit = p => Math.log((p + 1e-6) / (1 - p + 1e-6)), full = logit(result.probs[best]);
   const images = Ink.without(n.strokes, parts);
   marks = parts.map(([xs, ys], i) => ({
     xs: xs.map(x => x / n.k + n.x0), ys: ys.map(y => y / n.k + n.y0),
@@ -80,7 +80,7 @@ function findMarks() {
 }
 
 /* Guess */
-const top = () => result.probs.indexOf(Math.max(...result.probs));
+const leader = () => result.probs.indexOf(Math.max(...result.probs));
 function buildBars() {
   $("bars").replaceChildren(...labels().map(name => {
     const li = document.createElement("li");
@@ -91,7 +91,7 @@ function buildBars() {
 }
 function say(el, text) { if (el.textContent !== text) el.textContent = text; }
 function showGuess() {
-  const names = labels(), best = result ? top() : -1;
+  const names = labels(), best = result ? leader() : -1;
   [...$("bars").children].forEach((li, i) => {
     const p = result ? result.probs[i] : 0;
     li.className = i === best ? "top" : "";

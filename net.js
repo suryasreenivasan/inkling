@@ -94,11 +94,11 @@ const Net = (() => {
     return { loss: loss / total, g };
   }
 
-  function teach(data, count, steps = 250) {
+  function teach(data, count, steps = 250, pull = 0.001) {
     const rows = Array.from({ length: count }, () => ({ w: new Float64Array(64), b: 0 }));
     const m = rows.map(() => new Float64Array(65)), v = rows.map(() => new Float64Array(65));
     for (let t = 1; t <= steps; t++) {
-      const { g } = headGradient(rows, data, 0.001);
+      const { g } = headGradient(rows, data, pull);
       rows.forEach((r, i) => {
         for (let j = 0; j < 65; j++) { // Adam
           const d = j < 64 ? g[i].w[j] : g[i].b;
@@ -123,7 +123,7 @@ const Net = (() => {
   }
 
   // sets: one list of drawings per new category.
-  function lesson(net, model, sets) {
+  function lesson(net, model, sets, weight = 2) {
     const base = model.labels.length, data = [];
     const bytes = Uint8Array.from(atob(model.bank), c => c.charCodeAt(0));
     const old = f => Array.from(dense(f, net.weights.W3, net.weights.b3));
@@ -135,7 +135,7 @@ const Net = (() => {
       const all = drawings.flatMap(variants);
       for (const d of all) {
         const f = net.run(Ink.raster(Ink.normalise(d).strokes)).features;
-        data.push({ f, old: old(f), y: base + i, weight: 2 * model.bankEach / all.length });
+        data.push({ f, old: old(f), y: base + i, weight: weight * model.bankEach / all.length });
       }
     });
     return data;
