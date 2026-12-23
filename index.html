@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkling: draw something and see how a neural network guesses</title>
 <meta name="description" content="Draw a doodle. A small neural network, written from scratch, guesses what it is and shows you why.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inkling">
+<meta property="og:description" content="Draw a doodle. A small neural network, written from scratch, guesses what it is and shows you why.">
+<meta property="og:url" content="https://suryasreenivasan.github.io/inkling/">
+<meta property="og:image" content="https://suryasreenivasan.github.io/inkling/docs/og.jpg">
+<meta property="og:image:alt" content="Inkling guessing a doodle, with its confidence for each kind of drawing beside the pad.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 21h26' stroke='%23ffd84a' stroke-width='11'/><path d='M5 20c5-16 9-13 8-3s5 7 14-6' fill='none' stroke='%23303a8c' stroke-width='4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,6 +19,7 @@
 <header>
   <h1>Inkling</h1>
   <p>Draw something. A small neural network guesses what it is and marks the lines that convinced it.</p>
+  <a class="home" href="https://suryasreenivasan.github.io/">More projects</a>
   <button id="theme" class="quiet" type="button">Dark</button>
 </header>
 
@@ -31,8 +39,12 @@
     <div class="answer">
       <p id="guess" role="status">Waiting for a drawing.</p>
       <p id="why" class="small"></p>
-      <ol id="bars"></ol>
-      <p class="key small"><span class="swatch for"></span> helped this guess <span class="swatch against"></span> worked against it</p>
+      <div id="ideas">
+        <p>Try one of these:</p>
+        <ul></ul>
+      </div>
+      <ol id="bars" hidden></ol>
+      <p class="key small" id="key" hidden><span class="swatch for"></span> helped this guess <span class="swatch against"></span> worked against it</p>
     </div>
   </section>
 

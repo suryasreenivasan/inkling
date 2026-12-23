@@ -90,6 +90,9 @@ function buildBars() {
     return li;
   }));
 }
+$("ideas").lastElementChild.replaceChildren(...MODEL.labels.slice(0, -1).map(name => {
+  const li = document.createElement("li"); li.textContent = name; return li;
+}));
 function say(el, text) { if (el.textContent !== text) el.textContent = text; }
 function showGuess() {
   const names = labels(), best = result ? leader() : -1;
@@ -99,7 +102,9 @@ function showGuess() {
     li.querySelector(".fill").style.transform = `scaleX(${p})`;
     li.lastChild.textContent = percent(p);
   });
-  let guess = "Waiting for a drawing.", why = `It knows ${K - 1} things: ${MODEL.labels.slice(0, -1).join(", ")}.`;
+  // Before there is a drawing, a list of ideas is more use than a column of zeros.
+  $("ideas").hidden = !!result; $("bars").hidden = $("key").hidden = !result;
+  let guess = "Waiting for a drawing.", why = "";
   if (result) {
     const p = result.probs[best];
     if (best === ELSE) { guess = "I’m not sure."; why = "This doesn’t look like anything it knows."; }
