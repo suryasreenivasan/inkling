@@ -11,9 +11,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--desk); color: var(--text); font: 17px/1.5 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-header { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 20px; align-items: baseline; padding-top: 24px; }
+header { display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 20px; align-items: baseline; padding-top: 24px; }
 h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; background: linear-gradient(transparent 55%, var(--mark) 55% 90%, transparent 90%); padding: 0 4px; }
 header p { margin: 0; color: var(--soft); }
+header .home { white-space: nowrap; padding: 8px 0; }
 h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 6px; }
 h3 { font-size: 17px; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
@@ -34,6 +35,10 @@ button.quiet { background: none; }
 :focus-visible { outline: 3px solid var(--want); outline-offset: 2px; }
 #guess { font-size: 38px; line-height: 1.12; letter-spacing: -.02em; font-weight: 650; margin: 0 0 6px; min-height: 2.24em; display: flex; align-items: end; text-wrap: balance; }
 #why { min-height: 3em; }
+#ideas p { margin: 0 0 10px; }
+#ideas ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+#ideas li { padding: 5px 12px; border-radius: 4px; background: var(--paper); border: 1px solid var(--rule); font-size: 15.5px; }
+#ideas li:nth-child(4n + 1) { box-shadow: inset 0 -.55em color-mix(in srgb, var(--mark) 55%, transparent); }
 #bars { list-style: none; margin: 0; padding: 0; }
 #bars li { display: grid; grid-template-columns: 8.4em 1fr 3em; gap: 10px; align-items: center; font-size: 15.5px; line-height: 27px; }
 #bars .track { height: 14px; background: color-mix(in srgb, var(--rule) 45%, transparent); }
@@ -78,7 +83,7 @@ a { color: var(--want); }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   header, main, footer { padding-inline: 16px; }
-  header { grid-template-columns: 1fr auto; padding-top: 14px; }
+  header { grid-template-columns: 1fr auto auto; gap: 4px 14px; padding-top: 14px; }
   header p { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
   h1 { justify-self: start; font-size: 28px; }
   section { margin: 44px 0; }
